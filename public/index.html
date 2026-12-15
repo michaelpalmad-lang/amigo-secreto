@@ -92,8 +92,16 @@
   .flatitem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
   .flatitem:last-child{border:0}
   .flatitem small{color:var(--muted)}
-  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;
+  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
     padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -2px 12px rgba(0,0,0,.04)}
+  nav .navin{display:flex;max-width:480px;margin:0 auto;gap:6px}
+  nav button.on{background:var(--green-soft);border-radius:12px}
+  @media (min-width:760px){
+    nav{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:440px;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 6px 24px rgba(20,50,35,.12)}
+    body{padding-bottom:110px}
+  }
+  .back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);color:var(--green);
+    padding:8px 14px;border-radius:99px;font-size:.9rem;font-weight:600;margin-bottom:12px;box-shadow:var(--shadow)}
   nav button{flex:1;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;font-size:.76rem;font-weight:600}
   nav button span{font-size:1.3rem;line-height:1}
   nav button.on{color:var(--green)}
@@ -160,6 +168,7 @@
 
   <!-- ================= VER DESEOS ================= -->
   <section class="view" id="v-ver">
+    <button class="back" type="button" onclick="go('mi')">← Volver a mi lista</button>
     <h2>Deseos del grupo</h2>
     <p class="hint">Busca por nombre o por regalo.</p>
     <div class="search">
@@ -176,6 +185,7 @@
 
   <!-- ================= IDEAS ================= -->
   <section class="view" id="v-ideas">
+    <button class="back" type="button" onclick="go('mi')">← Volver a mi lista</button>
     <h2>¿Sin ideas? Te ayudamos</h2>
     <p class="hint">Todo hasta $12.000. Filtra por tipo y precio. Toca “Lo quiero” y se agrega al primer espacio libre de tu lista.</p>
     <div class="chips" id="f-gen">
@@ -196,11 +206,11 @@
   </section>
 </main>
 
-<nav>
+<nav><div class="navin">
   <button class="on" data-go="mi"><span>✍️</span>Mi lista</button>
   <button data-go="ver"><span>👀</span>Ver deseos</button>
   <button data-go="ideas"><span>💡</span>Ideas</button>
-</nav>
+</div></nav>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -301,7 +311,20 @@ function hl(text, q){
 }
 
 /* ---------- navegación ---------- */
-function go(v){
+function go(v, desdeHistorial){
+  if(!desdeHistorial){
+    const actual = location.hash.slice(1) || "mi";
+    if(v!==actual){
+      if(v==="mi"){
+        if(history.state && history.state.v){ history.back(); return; }
+        history.replaceState(null,"",location.pathname);
+      } else if(actual==="mi"){
+        history.pushState({v},"","#"+v);
+      } else {
+        history.replaceState({v},"","#"+v);
+      }
+    }
+  }
   document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===v));
   if(v==="ver") cargarLista();
@@ -309,6 +332,7 @@ function go(v){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.go));
+window.addEventListener("popstate",()=>go(location.hash.slice(1)||"mi",true));
 
 /* ---------- formulario ---------- */
 function pintarRegalos(regalos=[]){
@@ -489,6 +513,7 @@ function agregarIdea(nombre){
   setGenero(b?.genero||"");
   pintarIdeas();
   cargarLista(true);
+  const h=location.hash.slice(1); if(h==='ver'||h==='ideas') go(h,true);
 })();
 </script>
 </body>
