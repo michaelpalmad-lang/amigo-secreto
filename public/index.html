@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amigo Secreto 2026 · Lista de deseos</title>
+<meta name="theme-color" content="#1f6f4a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+  :root{
+    --bg:#f6f8f4; --card:#ffffff; --ink:#1d2b24; --muted:#6b7a72; --line:#e3e9e4;
+    --green:#1f6f4a; --green-2:#2f8f63; --green-soft:#e7f3ec;
+    --gold:#c99a2e; --gold-soft:#fbf3df; --berry:#b8434f; --berry-soft:#fbecee;
+    --radius:16px; --shadow:0 2px 10px rgba(20,50,35,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+    line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  header{background:linear-gradient(135deg,#1f6f4a,#2f8f63);color:#fff;padding:22px 18px 26px;
+    border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 85% 20%,rgba(255,255,255,.18) 0 3px,transparent 4px),
+    radial-gradient(circle at 70% 70%,rgba(255,255,255,.14) 0 2px,transparent 3px),
+    radial-gradient(circle at 92% 60%,rgba(255,255,255,.12) 0 2px,transparent 3px),
+    radial-gradient(circle at 60% 25%,rgba(255,255,255,.12) 0 2px,transparent 3px);pointer-events:none}
+  header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+  header p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+  .count{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:99px;font-size:.85rem}
+  main{max-width:720px;margin:0 auto;padding:16px}
+  section.view{display:none}
+  section.view.on{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h2{font-size:1.15rem;margin:6px 0 4px}
+  .hint{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+  label{display:block;font-size:.85rem;font-weight:600;margin:0 0 5px;color:#33453b}
+  input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d5ddd8;border-radius:11px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--green-2);outline-offset:0;border-color:transparent}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{margin-bottom:12px}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1}
+  button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 14px;font-weight:600}
+  .btn{background:var(--green);color:#fff;width:100%;font-size:1rem;padding:13px}
+  .btn:disabled{opacity:.6}
+  .btn-ghost{background:var(--green-soft);color:var(--green)}
+  .btn-line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-danger{background:var(--berry-soft);color:var(--berry)}
+  .chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:99px;font-size:.88rem;font-weight:500;white-space:nowrap}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .gift{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px;background:#fcfdfc}
+  .gift-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700;font-size:.9rem}
+  .prio{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.85rem;flex:none}
+  .p1{background:var(--gold)} .p2{background:var(--green-2)} .p3{background:#7c9a8a}
+  .gift input{margin-bottom:8px}
+  .gift input:last-child{margin-bottom:0}
+  .actions{display:flex;gap:8px;margin-top:10px}
+  .actions button{flex:1}
+  .msg{padding:11px 13px;border-radius:11px;font-size:.92rem;margin:10px 0;display:none}
+  .msg.ok{display:block;background:var(--green-soft);color:var(--green)}
+  .msg.err{display:block;background:var(--berry-soft);color:var(--berry)}
+  .search{position:relative;margin-bottom:10px}
+  .search input{padding-left:38px}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+  .person{padding:0;overflow:hidden}
+  .person-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:1.05rem}
+  .person-name{font-weight:700;font-size:1.05rem}
+  .person-sub{color:var(--muted);font-size:.8rem}
+  .wish{display:flex;gap:12px;padding:11px 16px;align-items:flex-start}
+  .wish + .wish{border-top:1px dashed var(--line)}
+  .wish-text{font-weight:600}
+  .wish-note{color:var(--muted);font-size:.88rem}
+  .wish a{color:var(--green);font-size:.88rem;font-weight:600;text-decoration:none}
+  mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px}
+  .empty{text-align:center;color:var(--muted);padding:34px 10px}
+  .empty div{font-size:2.2rem;margin-bottom:6px}
+  .ideas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .idea{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+  .idea-emoji{font-size:1.5rem}
+  .idea-name{font-weight:600;font-size:.92rem;flex:1}
+  .idea-meta{font-size:.75rem;color:var(--muted)}
+  .idea button{padding:8px;font-size:.82rem}
+  .flatitem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .flatitem:last-child{border:0}
+  .flatitem small{color:var(--muted)}
+  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -2px 12px rgba(0,0,0,.04)}
+  nav button{flex:1;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;font-size:.76rem;font-weight:600}
+  nav button span{font-size:1.3rem;line-height:1}
+  nav button.on{color:var(--green)}
+  nav button.on span{transform:scale(1.08)}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+    background:#1d2b24;color:#fff;padding:10px 16px;border-radius:99px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .loading{text-align:center;color:var(--muted);padding:24px}
+  .linkbtn{background:none;color:var(--green);padding:4px 0;font-weight:600;font-size:.9rem}
+  @media (min-width:640px){ .ideas{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎁 Amigo Secreto 2026</h1>
+  <p>Anota tus deseos y revisa qué quiere tu amigo secreto.</p>
+  <div class="count" id="count">Cargando participantes…</div>
+</header>
+
+<main>
+  <!-- ================= MI LISTA ================= -->
+  <section class="view on" id="v-mi">
+    <h2>Mi lista de deseos</h2>
+    <p class="hint">Escribe tu nombre, elige un PIN de 4 números (para poder editar después) y anota hasta 3 regalos, del que más quieres al que menos.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" maxlength="40" placeholder="Ej: Ana Pérez" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-pin">PIN (4 números)</label>
+          <input id="f-pin" inputmode="numeric" pattern="\d*" maxlength="4" placeholder="••••" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label>¿Qué ideas de regalo quieres ver?</label>
+        <div class="seg">
+          <button type="button" class="chip" data-gen="h">Hombre</button>
+          <button type="button" class="chip" data-gen="m">Mujer</button>
+          <button type="button" class="chip" data-gen="">Todas</button>
+        </div>
+      </div>
+      <button class="linkbtn" id="b-cargar" type="button">¿Ya te anotaste? Carga tu lista para editarla →</button>
+    </div>
+
+    <div id="gifts"></div>
+
+    <div class="msg" id="msg"></div>
+    <button class="btn" id="b-guardar" type="button">Guardar mi lista</button>
+    <div class="actions">
+      <button class="btn-line" type="button" onclick="go('ideas')">💡 Necesito ideas</button>
+      <button class="btn-danger" type="button" id="b-borrar">Borrar mi lista</button>
+    </div>
+  </section>
+
+  <!-- ================= VER DESEOS ================= -->
+  <section class="view" id="v-ver">
+    <h2>Deseos del grupo</h2>
+    <p class="hint">Busca por nombre o por regalo.</p>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" placeholder="Ej: María, perfume, audífonos…" autocomplete="off">
+    </div>
+    <div class="chips">
+      <button class="chip on" data-modo="persona">Por persona</button>
+      <button class="chip" data-modo="todos">Todos los regalos</button>
+      <button class="chip" id="b-refrescar">↻ Actualizar</button>
+    </div>
+    <div id="lista"><div class="loading">Cargando…</div></div>
+  </section>
+
+  <!-- ================= IDEAS ================= -->
+  <section class="view" id="v-ideas">
+    <h2>¿Sin ideas? Te ayudamos</h2>
+    <p class="hint">Filtra por tipo y precio. Toca “Lo quiero” y se agrega al primer espacio libre de tu lista.</p>
+    <div class="chips" id="f-gen">
+      <button class="chip on" data-v="">Todos</button>
+      <button class="chip" data-v="h">Para hombre</button>
+      <button class="chip" data-v="m">Para mujer</button>
+      <button class="chip" data-v="u">Para cualquiera</button>
+    </div>
+    <div class="chips" id="f-precio">
+      <button class="chip on" data-v="">Cualquier precio</button>
+      <button class="chip" data-v="1">Hasta $10.000</button>
+      <button class="chip" data-v="2">$10.000 – $20.000</button>
+      <button class="chip" data-v="3">$20.000 – $30.000</button>
+    </div>
+    <div class="chips" id="f-cat"></div>
+    <div class="ideas" id="ideas"></div>
+    <p class="hint" style="margin-top:14px;font-size:.8rem">Precios aproximados de referencia.</p>
+  </section>
+</main>
+
+<nav>
+  <button class="on" data-go="mi"><span>✍️</span>Mi lista</button>
+  <button data-go="ver"><span>👀</span>Ver deseos</button>
+  <button data-go="ideas"><span>💡</span>Ideas</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "/api/deseos";
+let participantes = [];
+let genero = "";
+let modo = "persona";
+
+/* ---------- Catálogo de ideas: g = h/m/u, p = 1 (≤10 mil), 2 (10–20 mil), 3 (20–30 mil) ---------- */
+const IDEAS = [
+  // Tecnología
+  ["🎧","Audífonos inalámbricos","u","Tecnología",2],
+  ["🔋","Batería externa (power bank)","u","Tecnología",2],
+  ["🔊","Parlante bluetooth pequeño","u","Tecnología",3],
+  ["⌚","Smartband / pulsera de actividad","u","Tecnología",3],
+  ["🔌","Cargador rápido + cable","u","Tecnología",1],
+  ["🖱️","Mouse inalámbrico","u","Tecnología",1],
+  ["💡","Lámpara LED de escritorio","u","Tecnología",2],
+  ["📱","Soporte de celular para el auto","h","Tecnología",1],
+  ["🎮","Control para celular / gamepad","h","Tecnología",3],
+  // Cuidado personal
+  ["🧴","Set de cremas corporales","m","Cuidado personal",2],
+  ["🌸","Perfume o colonia","m","Cuidado personal",3],
+  ["💅","Kit de manicure","m","Cuidado personal",1],
+  ["🪞","Set de brochas de maquillaje","m","Cuidado personal",2],
+  ["🧖‍♀️","Set de mascarillas faciales","m","Cuidado personal",1],
+  ["💆","Masajeador de cuello eléctrico","u","Cuidado personal",3],
+  ["🪒","Kit de cuidado de barba","h","Cuidado personal",2],
+  ["🧔","Recortadora / afeitadora","h","Cuidado personal",3],
+  ["🧼","Perfume o colonia masculina","h","Cuidado personal",3],
+  ["🛁","Bombas de baño y sales","m","Cuidado personal",1],
+  // Hogar y cocina
+  ["☕","Taza térmica para el café","u","Hogar y cocina",1],
+  ["🫖","Set de tés o café de grano","u","Hogar y cocina",1],
+  ["🕯️","Velas aromáticas","m","Hogar y cocina",1],
+  ["🪴","Planta en macetero decorativo","m","Hogar y cocina",1],
+  ["🍷","Set de copas o vino","u","Hogar y cocina",2],
+  ["🍳","Sartén antiadherente","u","Hogar y cocina",2],
+  ["🥩","Set de parrilla (pinzas, cuchillo)","h","Hogar y cocina",2],
+  ["🧺","Manta polar / frazada","u","Hogar y cocina",2],
+  ["🖼️","Marco de fotos digital o cuadro","u","Hogar y cocina",3],
+  ["🌿","Difusor de aromas","m","Hogar y cocina",2],
+  // Ropa y accesorios
+  ["🧣","Bufanda o pañuelo","m","Ropa y accesorios",1],
+  ["👜","Cartera o bolso pequeño","m","Ropa y accesorios",3],
+  ["💍","Aros o collar","m","Ropa y accesorios",2],
+  ["🧦","Pack de calcetines entretenidos","u","Ropa y accesorios",1],
+  ["👛","Billetera de cuero","h","Ropa y accesorios",2],
+  ["🧢","Jockey","h","Ropa y accesorios",1],
+  ["🕶️","Lentes de sol","u","Ropa y accesorios",2],
+  ["🎒","Mochila o bolso deportivo","u","Ropa y accesorios",3],
+  ["🩴","Pantuflas cómodas","u","Ropa y accesorios",1],
+  ["👕","Camiseta de su equipo de fútbol","h","Ropa y accesorios",3],
+  // Deporte y aire libre
+  ["🥤","Botella térmica","u","Deporte y aire libre",1],
+  ["🧘","Mat de yoga","m","Deporte y aire libre",2],
+  ["🏋️","Bandas elásticas de ejercicio","u","Deporte y aire libre",1],
+  ["🔦","Linterna recargable","h","Deporte y aire libre",1],
+  ["🔪","Cortaplumas multiuso","h","Deporte y aire libre",2],
+  ["⛺","Silla de camping plegable","u","Deporte y aire libre",2],
+  ["⚽","Pelota de fútbol","h","Deporte y aire libre",2],
+  // Entretención
+  ["📚","Un libro de su gusto","u","Entretención",2],
+  ["🎲","Juego de mesa","u","Entretención",3],
+  ["🧩","Puzzle","u","Entretención",1],
+  ["🃏","Juego de cartas (UNO, naipe, etc.)","u","Entretención",1],
+  ["🎬","Gift card de cine","u","Entretención",2],
+  ["🎨","Libro para colorear + lápices","m","Entretención",1],
+  // Comida y antojos
+  ["🍫","Caja de chocolates","u","Antojos",1],
+  ["🧺","Canasta de snacks y dulces","u","Antojos",2],
+  ["🍺","Pack de cervezas artesanales","h","Antojos",2],
+  ["🥃","Botella de pisco o licor","h","Antojos",2],
+  ["🍪","Galletas o alfajores artesanales","u","Antojos",1],
+  // Oficina y útiles
+  ["📓","Agenda o libreta 2027","u","Oficina",1],
+  ["🖊️","Lápiz bonito / set de destacadores","u","Oficina",1],
+  ["🗂️","Organizador de escritorio","u","Oficina",1],
+  ["💼","Porta notebook / funda","u","Oficina",2],
+  // Herramientas y auto
+  ["🛠️","Set de destornilladores de precisión","h","Herramientas y auto",1],
+  ["🧰","Caja de herramientas básica","h","Herramientas y auto",3],
+  ["🚗","Kit de limpieza para el auto","h","Herramientas y auto",2],
+  ["🌬️","Aromatizante premium para auto","u","Herramientas y auto",1],
+  // Experiencias
+  ["🎁","Gift card de tienda","u","Experiencias",2],
+  ["🍕","Gift card para comer","u","Experiencias",2],
+  ["💇","Gift card para spa o peluquería","m","Experiencias",3],
+];
+const PRECIO = {1:"Hasta $10 mil",2:"$10–20 mil",3:"$20–30 mil"};
+const fil = {gen:"", precio:"", cat:""};
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2400); }
+function msg(t, tipo){ const el=$("#msg"); el.className="msg "+(tipo||""); el.textContent=t||""; }
+const COLORES=["#1f6f4a","#c99a2e","#b8434f","#3c7a9e","#7a5ea8","#d07a35","#2f8f63","#5b6b8c"];
+const color = n => COLORES[[...norm(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORES.length];
+function hl(text, q){
+  const t = esc(text); if(!q) return t;
+  const n = norm(text), i = n.indexOf(q); if(i<0) return t;
+  return esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+q.length))+"</mark>"+esc(text.slice(i+q.length));
+}
+
+/* ---------- navegación ---------- */
+function go(v){
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===v));
+  if(v==="ver") cargarLista();
+  if(v==="ideas" && genero && !fil.gen){ setFiltro("gen", genero); }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- formulario ---------- */
+function pintarRegalos(regalos=[]){
+  const labels=["Lo que más quiero","Segunda opción","Tercera opción"];
+  $("#gifts").innerHTML = [0,1,2].map(i=>{
+    const r = regalos[i]||{};
+    return `<div class="card gift">
+      <div class="gift-head"><div class="prio p${i+1}">${i+1}</div>${labels[i]}</div>
+      <input class="g-texto" maxlength="80" placeholder="Regalo (ej: audífonos inalámbricos)" value="${esc(r.texto)}">
+      <input class="g-nota" maxlength="120" placeholder="Detalle opcional: talla, color, marca, tienda…" value="${esc(r.nota)}">
+      <input class="g-link" maxlength="300" type="url" placeholder="Link opcional (https://…)" value="${esc(r.link)}">
+    </div>`;
+  }).join("");
+}
+function leerRegalos(){
+  return [...document.querySelectorAll("#gifts .gift")].map(g=>({
+    texto:g.querySelector(".g-texto").value.trim(),
+    nota:g.querySelector(".g-nota").value.trim(),
+    link:g.querySelector(".g-link").value.trim(),
+  }));
+}
+function setGenero(g){
+  genero=g;
+  document.querySelectorAll("[data-gen]").forEach(b=>b.classList.toggle("on", b.dataset.gen===g));
+}
+document.querySelectorAll("[data-gen]").forEach(b=>b.onclick=()=>{ setGenero(b.dataset.gen); guardarBorrador(); });
+$("#f-pin").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,4));
+
+async function api(body){
+  const r = await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const d = await r.json().catch(()=>({error:"No hubo respuesta del servidor."}));
+  if(!r.ok) throw new Error(d.error||"Ocurrió un problema.");
+  return d;
+}
+function credenciales(){
+  const nombre=$("#f-nombre").value.trim(), pin=$("#f-pin").value.trim();
+  if(!nombre){ msg("Escribe tu nombre.","err"); $("#f-nombre").focus(); return null; }
+  if(!/^\d{4}$/.test(pin)){ msg("El PIN debe tener 4 números.","err"); $("#f-pin").focus(); return null; }
+  return {nombre,pin};
+}
+
+$("#b-guardar").onclick = async ()=>{
+  const c=credenciales(); if(!c) return;
+  const regalos=leerRegalos();
+  if(!regalos.some(r=>r.texto)){ msg("Anota al menos un regalo.","err"); return; }
+  const b=$("#b-guardar"); b.disabled=true; b.textContent="Guardando…";
+  try{
+    await api({accion:"guardar",...c,genero,regalos});
+    msg("¡Listo! Tu lista quedó guardada. Puedes volver a editarla con tu nombre y PIN.","ok");
+    localStorageSet("as_nombre", c.nombre);
+    toast("Lista guardada 🎉");
+    cargarLista(true);
+  }catch(e){ msg(e.message,"err"); }
+  b.disabled=false; b.textContent="Guardar mi lista";
+};
+
+$("#b-cargar").onclick = async ()=>{
+  const c=credenciales(); if(!c) return;
+  try{
+    const d=await api({accion:"cargar",...c});
+    $("#f-nombre").value=d.participante.nombre;
+    setGenero(d.participante.genero||"");
+    pintarRegalos(d.participante.regalos);
+    msg("Tu lista está cargada. Haz los cambios y vuelve a guardar.","ok");
+  }catch(e){ msg(e.message,"err"); }
+};
+
+$("#b-borrar").onclick = async ()=>{
+  const c=credenciales(); if(!c) return;
+  if(!confirm("¿Seguro que quieres borrar tu lista? Esto no se puede deshacer.")) return;
+  try{
+    await api({accion:"borrar",...c});
+    pintarRegalos([]); $("#f-pin").value="";
+    msg("Tu lista fue borrada.","ok"); cargarLista(true);
+  }catch(e){ msg(e.message,"err"); }
+};
+
+/* borrador local para no perder lo escrito */
+function localStorageSet(k,v){ try{ localStorage.setItem(k,v); }catch{} }
+function localStorageGet(k){ try{ return localStorage.getItem(k); }catch{ return null; } }
+function guardarBorrador(){ localStorageSet("as_borrador", JSON.stringify({nombre:$("#f-nombre").value, genero, regalos:leerRegalos()})); }
+document.addEventListener("input", e=>{ if(e.target.closest("#v-mi") && e.target.id!=="f-pin") guardarBorrador(); });
+
+/* ---------- lista del grupo ---------- */
+let cargado=0;
+async function cargarLista(force){
+  if(!force && Date.now()-cargado<15000){ pintarLista(); return; }
+  try{
+    const r=await fetch(API,{cache:"no-store"});
+    const d=await r.json();
+    participantes=d.participantes||[]; cargado=Date.now();
+  }catch{
+    $("#lista").innerHTML=`<div class="empty"><div>📡</div>No se pudo cargar la lista. Revisa tu conexión e intenta de nuevo.</div>`;
+    return;
+  }
+  const n=participantes.length;
+  $("#count").textContent = n ? `${n} ${n===1?"persona anotada":"personas anotadas"}` : "Aún no hay nadie anotado";
+  pintarLista();
+}
+function pintarLista(){
+  const q=norm($("#q").value.trim());
+  const el=$("#lista");
+  if(!participantes.length){ el.innerHTML=`<div class="empty"><div>🎄</div>Todavía nadie anota su lista.<br>¡Sé el primero!</div>`; return; }
+
+  if(modo==="todos"){
+    const filas=[];
+    participantes.forEach(p=>p.regalos.forEach((r,i)=>{ if(r.texto) filas.push({p,r,i}); }));
+    const f=filas.filter(x=>!q || norm(x.r.texto).includes(q) || norm(x.r.nota).includes(q) || norm(x.p.nombre).includes(q))
+                 .sort((a,b)=>a.r.texto.localeCompare(b.r.texto,"es"));
+    el.innerHTML = f.length ? `<div class="card">${f.map(x=>`
+      <div class="flatitem"><div><div class="wish-text">${hl(x.r.texto,q)}</div>${x.r.nota?`<small>${hl(x.r.nota,q)}</small>`:""}</div>
+      <small style="text-align:right;white-space:nowrap">${hl(x.p.nombre,q)}<br>prioridad ${x.i+1}</small></div>`).join("")}</div>`
+      : `<div class="empty"><div>🔍</div>No hay regalos que coincidan con “${esc($("#q").value)}”.</div>`;
+    return;
+  }
+
+  const f=participantes.filter(p=>!q || norm(p.nombre).includes(q) || p.regalos.some(r=>norm(r.texto).includes(q)||norm(r.nota).includes(q)));
+  el.innerHTML = f.length ? f.map(p=>`
+    <div class="card person">
+      <div class="person-head">
+        <div class="avatar" style="background:${color(p.nombre)}">${esc(p.nombre.trim()[0]||"?").toUpperCase()}</div>
+        <div><div class="person-name">${hl(p.nombre,q)}</div>
+        <div class="person-sub">Actualizado ${new Date(p.actualizado).toLocaleDateString("es-CL",{day:"numeric",month:"short"})}</div></div>
+      </div>
+      ${p.regalos.map((r,i)=> r.texto ? `<div class="wish"><div class="prio p${i+1}">${i+1}</div><div>
+        <div class="wish-text">${hl(r.texto,q)}</div>
+        ${r.nota?`<div class="wish-note">${hl(r.nota,q)}</div>`:""}
+        ${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Ver referencia ↗</a>`:""}
+      </div></div>`:"").join("")}
+    </div>`).join("")
+    : `<div class="empty"><div>🔍</div>No encontramos “${esc($("#q").value)}”.</div>`;
+}
+$("#q").addEventListener("input", pintarLista);
+document.querySelectorAll("[data-modo]").forEach(b=>b.onclick=()=>{
+  modo=b.dataset.modo;
+  document.querySelectorAll("[data-modo]").forEach(x=>x.classList.toggle("on",x===b));
+  pintarLista();
+});
+$("#b-refrescar").onclick=()=>{ cargarLista(true); toast("Lista actualizada"); };
+
+/* ---------- ideas ---------- */
+const CATS=[...new Set(IDEAS.map(i=>i[3]))];
+$("#f-cat").innerHTML = `<button class="chip on" data-v="">Todas las categorías</button>` + CATS.map(c=>`<button class="chip" data-v="${esc(c)}">${esc(c)}</button>`).join("");
+function setFiltro(k,v){
+  fil[k]=v;
+  const box={gen:"#f-gen",precio:"#f-precio",cat:"#f-cat"}[k];
+  document.querySelectorAll(box+" .chip").forEach(b=>b.classList.toggle("on", b.dataset.v===String(v)));
+  pintarIdeas();
+}
+["gen","precio","cat"].forEach(k=>{
+  const box={gen:"#f-gen",precio:"#f-precio",cat:"#f-cat"}[k];
+  document.querySelectorAll(box+" .chip").forEach(b=>b.onclick=()=>setFiltro(k,b.dataset.v));
+});
+function pintarIdeas(){
+  const f=IDEAS.filter(([e,n,g,c,p])=>
+    (!fil.gen || g===fil.gen || g==="u") && (!fil.precio || String(p)===fil.precio) && (!fil.cat || c===fil.cat));
+  $("#ideas").innerHTML = f.length ? f.map(([e,n,g,c,p],i)=>`
+    <div class="idea"><div class="idea-emoji">${e}</div><div class="idea-name">${esc(n)}</div>
+    <div class="idea-meta">${esc(c)} · ${PRECIO[p]}</div>
+    <button class="btn-ghost" data-idea="${esc(n)}">Lo quiero</button></div>`).join("")
+    : `<div class="empty" style="grid-column:1/-1"><div>🤔</div>No hay ideas con esos filtros.</div>`;
+  document.querySelectorAll("[data-idea]").forEach(b=>b.onclick=()=>agregarIdea(b.dataset.idea));
+}
+function agregarIdea(nombre){
+  const inputs=[...document.querySelectorAll("#gifts .g-texto")];
+  if(inputs.some(i=>norm(i.value)===norm(nombre))){ toast("Ya está en tu lista"); return; }
+  const libre=inputs.find(i=>!i.value.trim());
+  if(!libre){ toast("Tu lista ya tiene 3 regalos. Borra uno para agregar este."); return; }
+  libre.value=nombre; guardarBorrador();
+  toast(`Agregado como prioridad ${inputs.indexOf(libre)+1}. Recuerda guardar.`);
+}
+
+/* ---------- inicio ---------- */
+(function init(){
+  let b=null; try{ b=JSON.parse(localStorageGet("as_borrador")||"null"); }catch{}
+  pintarRegalos(b?.regalos||[]);
+  if(b?.nombre) $("#f-nombre").value=b.nombre;
+  setGenero(b?.genero||"");
+  pintarIdeas();
+  cargarLista(true);
+})();
+</script>
+</body>
+</html>
