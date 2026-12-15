@@ -71,6 +71,19 @@ export default async (req) => {
   const pin = limpiar(body.pin, 8);
 
   /* ---------- Acciones del organizador ---------- */
+  if (body.accion === "reset-pin") {
+    if (!process.env.ADMIN_PIN) return json({ error: "Falta configurar el PIN de organizador en Netlify." }, 500);
+    if (!esAdmin(pin)) return json({ error: "PIN de organizador incorrecto." }, 403);
+    const k = clave(limpiar(body.nombre, 40));
+    const nuevo = limpiar(body.nuevoPin, 4);
+    if (!/^\d{4}$/.test(nuevo)) return json({ error: "El PIN nuevo debe tener 4 números." }, 400);
+    const p = k && (await store.get(k, { type: "json" }));
+    if (!p) return json({ error: "No encontramos a esa persona." }, 404);
+    p.pin = hashPin(nuevo);
+    await store.setJSON(k, p);
+    return json({ ok: true, nombre: p.nombre });
+  }
+
   if (body.accion === "sorteo" || body.accion === "estado-sorteo") {
     if (!process.env.ADMIN_PIN) return json({ error: "Falta configurar el PIN de organizador en Netlify." }, 500);
     if (!esAdmin(pin)) return json({ error: "PIN de organizador incorrecto." }, 403);

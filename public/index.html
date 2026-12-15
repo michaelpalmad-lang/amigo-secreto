@@ -154,7 +154,7 @@
           <input id="f-nombre" maxlength="40" placeholder="Ej: Ana Pérez" autocomplete="name">
         </div>
         <div class="field">
-          <label for="f-pin">PIN (4 números)</label>
+          <label for="f-pin">PIN (4 números) · ¡no lo olvides!</label>
           <input id="f-pin" inputmode="numeric" pattern="\d*" maxlength="4" placeholder="••••" autocomplete="off">
         </div>
       </div>
@@ -246,6 +246,14 @@
         </div>
         <div class="msg" id="msg-org"></div>
         <div id="org-estado"></div>
+        <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">
+          <label>¿Alguien olvidó su PIN? Asígnale uno nuevo</label>
+          <div class="row">
+            <select id="r-nombre"><option value="">Elige la persona</option></select>
+            <input id="r-pin" inputmode="numeric" maxlength="4" placeholder="PIN nuevo">
+          </div>
+          <button class="btn-ghost" type="button" id="b-reset" style="width:100%;margin-top:8px">Cambiar PIN</button>
+        </div>
       </div>
     </details>
   </section>
@@ -428,7 +436,7 @@ $("#b-guardar").onclick = async ()=>{
   const b=$("#b-guardar"); b.disabled=true; b.textContent="Guardando…";
   try{
     await api({accion:"guardar",...c,genero,regalos});
-    msg("¡Listo! Tu lista quedó guardada. Puedes volver a editarla con tu nombre y PIN.","ok");
+    msg(`¡Listo! Tu lista quedó guardada. Guarda tu PIN (${c.pin}): lo necesitarás para ver a tu amigo secreto. Te recomendamos sacarle una captura a esta pantalla.`,"ok");
     localStorageSet("as_nombre", c.nombre);
     toast("Lista guardada 🎉");
     cargarLista(true);
@@ -609,6 +617,19 @@ async function estadoOrg(){
       x.visto ? `<span class="tag ok">✓ ya revisó</span>` : `<span class="tag pend">pendiente</span>`}</div>`).join("")}</div>`;
   return d;
 }
+$("#r-pin").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,4));
+$("#org").addEventListener("toggle",()=>{
+  $("#r-nombre").innerHTML='<option value="">Elige la persona</option>'+participantes.map(p=>`<option>${esc(p.nombre)}</option>`).join("");
+});
+$("#b-reset").onclick = async ()=>{
+  const pin=$("#o-pin").value.trim(), nombre=$("#r-nombre").value, nuevoPin=$("#r-pin").value.trim();
+  if(!pin){ msgO("Escribe el PIN de organizador.","err"); return; }
+  if(!nombre){ msgO("Elige a la persona.","err"); return; }
+  if(!/^\d{4}$/.test(nuevoPin)){ msgO("El PIN nuevo debe tener 4 números.","err"); return; }
+  try{ const d=await api({accion:"reset-pin",pin,nombre,nuevoPin});
+    msgO(`Listo. El PIN nuevo de ${d.nombre} es ${nuevoPin}. Envíaselo por interno.`,"ok"); $("#r-pin").value="";
+  }catch(e){ msgO(e.message,"err"); }
+};
 $("#b-estado").onclick = async ()=>{ msgO(""); try{ await estadoOrg(); }catch(e){ msgO(e.message,"err"); } };
 $("#b-sortear").onclick = async ()=>{
   const pin=$("#o-pin").value.trim(); if(!pin){ msgO("Escribe el PIN de organizador.","err"); return; }
