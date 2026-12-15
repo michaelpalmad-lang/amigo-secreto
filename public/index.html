@@ -94,10 +94,10 @@
   .flatitem small{color:var(--muted)}
   nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
     padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -2px 12px rgba(0,0,0,.04)}
-  nav .navin{display:flex;max-width:480px;margin:0 auto;gap:6px}
+  nav .navin{display:flex;max-width:520px;margin:0 auto;gap:6px}
   nav button.on{background:var(--green-soft);border-radius:12px}
   @media (min-width:760px){
-    nav{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:440px;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 6px 24px rgba(20,50,35,.12)}
+    nav{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:520px;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 6px 24px rgba(20,50,35,.12)}
     body{padding-bottom:110px}
   }
   .back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);color:var(--green);
@@ -112,6 +112,19 @@
   .loading{text-align:center;color:var(--muted);padding:24px}
   .linkbtn{background:none;color:var(--green);padding:4px 0;font-weight:600;font-size:.9rem}
   @media (min-width:640px){ .ideas{grid-template-columns:repeat(3,1fr)} }
+  .reveal{background:linear-gradient(135deg,#1f6f4a,#2f8f63);color:#fff;border-radius:20px;padding:22px 18px;text-align:center;margin-bottom:14px;box-shadow:0 8px 24px rgba(31,111,74,.25);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+  .reveal small{opacity:.85;font-size:.9rem}
+  .reveal .big{font-size:1.9rem;font-weight:800;margin:6px 0 2px;letter-spacing:-.01em}
+  .reveal .gifticon{font-size:2.6rem}
+  .estado{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+  .estado:last-child{border:0}
+  .tag{font-size:.78rem;padding:2px 9px;border-radius:99px;font-weight:600}
+  .tag.ok{background:var(--green-soft);color:var(--green)} .tag.pend{background:#f1f3f2;color:var(--muted)} .tag.fuera{background:var(--berry-soft);color:var(--berry)}
+  details.org{margin-top:22px}
+  details.org summary{cursor:pointer;color:var(--muted);font-size:.88rem;padding:6px 0;list-style:none}
+  details.org summary::-webkit-details-marker{display:none}
+  .banner{background:var(--gold-soft);border:1px solid #efdfb4;color:#7a5c14;border-radius:13px;padding:12px 14px;font-size:.92rem;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -125,7 +138,7 @@
     </div>
   </div>
   <p>Anota tus deseos y revisa qué quiere tu amigo secreto.</p>
-  <div class="badges"><span class="count" id="count">Cargando participantes…</span><span class="count">💰 Tope $12.000</span></div>
+  <div class="badges"><span class="count" id="count">Cargando participantes…</span><span class="count">💰 Tope $12.000</span><span class="count" id="badge-sorteo" style="display:none">🎲 Sorteo realizado</span></div>
 </header>
 
 <main>
@@ -204,12 +217,45 @@
     <div class="ideas" id="ideas"></div>
     <p class="hint" style="margin-top:14px;font-size:.8rem">Precios aproximados de supermercado o comercio local. Algunas marcas pueden pasarse del tope según la tienda o el formato.</p>
   </section>
+  <!-- ================= MI AMIGO SECRETO ================= -->
+  <section class="view" id="v-amigo">
+    <button class="back" type="button" onclick="go('mi')">← Volver a mi lista</button>
+    <h2>Mi amigo secreto</h2>
+    <div id="amigo-pendiente" class="banner">🎲 El sorteo todavía no se realiza. Cuando esté listo, aquí podrás ver a quién te toca regalar.</div>
+    <div id="amigo-box">
+      <p class="hint">Escribe tu nombre y tu PIN. Siempre te aparecerá la misma persona, y nadie más puede ver a quién te tocó.</p>
+      <div class="card">
+        <div class="row">
+          <div class="field"><label for="a-nombre">Tu nombre</label><input id="a-nombre" maxlength="40" placeholder="Como te anotaste"></div>
+          <div class="field"><label for="a-pin">Tu PIN</label><input id="a-pin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></div>
+        </div>
+        <button class="btn" id="b-amigo" type="button">🎁 Ver mi amigo secreto</button>
+        <div class="msg" id="msg-amigo"></div>
+      </div>
+      <div id="amigo-res"></div>
+    </div>
+
+    <details class="org" id="org">
+      <summary>⚙️ Organizador</summary>
+      <div class="card" style="margin-top:8px">
+        <p class="hint" style="margin-bottom:10px">Solo para quien organiza. Con el PIN de organizador puedes hacer el sorteo y ver quién ya revisó su amigo secreto (sin ver a quién le tocó).</p>
+        <div class="field"><label for="o-pin">PIN de organizador</label><input id="o-pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off"></div>
+        <div class="actions" style="margin-top:0">
+          <button class="btn-ghost" type="button" id="b-estado">Ver estado</button>
+          <button class="btn" type="button" id="b-sortear" style="width:auto">Realizar sorteo</button>
+        </div>
+        <div class="msg" id="msg-org"></div>
+        <div id="org-estado"></div>
+      </div>
+    </details>
+  </section>
 </main>
 
 <nav><div class="navin">
   <button class="on" data-go="mi"><span>✍️</span>Mi lista</button>
   <button data-go="ver"><span>👀</span>Ver deseos</button>
   <button data-go="ideas"><span>💡</span>Ideas</button>
+  <button data-go="amigo"><span>🎅</span>Mi amigo</button>
 </div></nav>
 <div class="toast" id="toast"></div>
 
@@ -328,6 +374,7 @@ function go(v, desdeHistorial){
   document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===v));
   if(v==="ver") cargarLista();
+  if(v==="amigo" && !$("#a-nombre").value) $("#a-nombre").value = $("#f-nombre").value || localStorageGet("as_nombre") || "";
   if(v==="ideas" && genero && !fil.gen){ setFiltro("gen", genero); }
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -424,6 +471,7 @@ async function cargarLista(force){
     const r=await fetch(API,{cache:"no-store"});
     const d=await r.json();
     participantes=d.participantes||[]; cargado=Date.now();
+    sorteoHecho=Boolean(d.sorteo&&d.sorteo.realizado); pintarEstadoSorteo();
   }catch{
     $("#lista").innerHTML=`<div class="empty"><div>📡</div>No se pudo cargar la lista. Revisa tu conexión e intenta de nuevo.</div>`;
     return;
@@ -505,6 +553,77 @@ function agregarIdea(nombre){
   toast(`Agregado como prioridad ${inputs.indexOf(libre)+1}. Recuerda guardar.`);
 }
 
+
+/* ---------- sorteo ---------- */
+let sorteoHecho=false;
+function pintarEstadoSorteo(){
+  $("#amigo-pendiente").style.display = sorteoHecho ? "none" : "block";
+  $("#amigo-box").style.display = sorteoHecho ? "block" : "none";
+  $("#b-sortear").textContent = sorteoHecho ? "Rehacer sorteo" : "Realizar sorteo";
+  $("#b-sortear").className = sorteoHecho ? "btn-danger" : "btn";
+  $("#b-sortear").style.width="auto";
+  const b=$("#badge-sorteo"); if(b) b.style.display = sorteoHecho ? "inline-block" : "none";
+}
+$("#a-pin").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,4));
+$("#o-pin").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,8));
+function msgA(t,tipo){ const el=$("#msg-amigo"); el.className="msg "+(tipo||""); el.textContent=t||""; }
+function msgO(t,tipo){ const el=$("#msg-org"); el.className="msg "+(tipo||""); el.textContent=t||""; }
+
+$("#b-amigo").onclick = async ()=>{
+  const nombre=$("#a-nombre").value.trim(), pin=$("#a-pin").value.trim();
+  if(!nombre){ msgA("Escribe tu nombre.","err"); return; }
+  if(!/^\d{4}$/.test(pin)){ msgA("El PIN debe tener 4 números.","err"); return; }
+  const b=$("#b-amigo"); b.disabled=true; b.textContent="Buscando…"; msgA("");
+  try{
+    const d=await api({accion:"mi-amigo",nombre,pin});
+    const p=d.amigo;
+    $("#amigo-res").innerHTML = `
+      <div class="reveal"><div class="gifticon">🎁</div><small>Te toca regalarle a</small>
+        <div class="big">${esc(p.nombre)}</div><small>Shhh… es secreto 🤫</small></div>
+      <div class="card person">
+        <div class="person-head"><div class="avatar" style="background:${color(p.nombre)}">${esc(p.nombre.trim()[0]||"?").toUpperCase()}</div>
+        <div><div class="person-name">Lo que quiere ${esc(p.nombre.split(" ")[0])}</div><div class="person-sub">Tope $12.000</div></div></div>
+        ${p.regalos.map((r,i)=> r.texto ? `<div class="wish"><div class="prio p${i+1}">${i+1}</div><div>
+          <div class="wish-text">${esc(r.texto)}</div>
+          ${r.nota?`<div class="wish-note">${esc(r.nota)}</div>`:""}
+          ${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Ver referencia ↗</a>`:""}
+        </div></div>`:"").join("")}
+      </div>
+      <button class="btn-line" type="button" style="width:100%" onclick="ocultarAmigo()">Ocultar</button>`;
+    $("#a-pin").value="";
+  }catch(e){ msgA(e.message,"err"); }
+  b.disabled=false; b.textContent="🎁 Ver mi amigo secreto";
+};
+function ocultarAmigo(){ $("#amigo-res").innerHTML=""; }
+
+async function estadoOrg(){
+  const pin=$("#o-pin").value.trim(); if(!pin){ msgO("Escribe el PIN de organizador.","err"); return null; }
+  const d=await api({accion:"estado-sorteo",pin});
+  sorteoHecho=d.realizado; pintarEstadoSorteo();
+  const vistos=d.personas.filter(x=>x.visto).length, en=d.personas.filter(x=>x.enSorteo).length;
+  $("#org-estado").innerHTML = `<div style="margin-top:12px;font-size:.9rem;color:var(--muted)">
+      ${d.realizado ? `Sorteo hecho el ${new Date(d.fecha).toLocaleString("es-CL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${vistos} de ${en} ya revisaron` : `${d.personas.length} personas anotadas · sorteo pendiente`}</div>
+    <div style="margin-top:6px">${d.personas.map(x=>`<div class="estado"><span>${esc(x.nombre)}</span>${
+      !d.realizado ? `<span class="tag pend">anotado</span>` :
+      !x.enSorteo ? `<span class="tag fuera">fuera del sorteo</span>` :
+      x.visto ? `<span class="tag ok">✓ ya revisó</span>` : `<span class="tag pend">pendiente</span>`}</div>`).join("")}</div>`;
+  return d;
+}
+$("#b-estado").onclick = async ()=>{ msgO(""); try{ await estadoOrg(); }catch(e){ msgO(e.message,"err"); } };
+$("#b-sortear").onclick = async ()=>{
+  const pin=$("#o-pin").value.trim(); if(!pin){ msgO("Escribe el PIN de organizador.","err"); return; }
+  const n=participantes.length;
+  const texto = sorteoHecho
+    ? "¿Rehacer el sorteo? Todos tendrán un amigo secreto nuevo y quienes ya revisaron tendrán que volver a mirar."
+    : `¿Realizar el sorteo con las ${n} personas anotadas? Después de esto se cierran las inscripciones.`;
+  if(!confirm(texto)) return;
+  try{
+    const d=await api({accion:"sorteo",pin,rehacer:sorteoHecho});
+    msgO(`¡Sorteo listo! Participaron ${d.total} personas. Ya pueden ver su amigo secreto en esta sección.`,"ok");
+    sorteoHecho=true; pintarEstadoSorteo(); await estadoOrg(); cargarLista(true);
+  }catch(e){ msgO(e.message,"err"); }
+};
+
 /* ---------- inicio ---------- */
 (function init(){
   let b=null; try{ b=JSON.parse(localStorageGet("as_borrador")||"null"); }catch{}
@@ -513,7 +632,7 @@ function agregarIdea(nombre){
   setGenero(b?.genero||"");
   pintarIdeas();
   cargarLista(true);
-  const h=location.hash.slice(1); if(h==='ver'||h==='ideas') go(h,true);
+  const h=location.hash.slice(1); if(h==='ver'||h==='ideas'||h==='amigo') go(h,true);
 })();
 </script>
 </body>
