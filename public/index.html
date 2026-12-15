@@ -42,7 +42,7 @@
   label{display:block;font-size:.85rem;font-weight:600;margin:0 0 5px;color:#33453b}
   input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d5ddd8;border-radius:11px;background:#fff;color:var(--ink)}
   input:focus,select:focus{outline:2px solid var(--green-2);outline-offset:0;border-color:transparent}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
   .field{margin-bottom:12px}
   .seg{display:flex;gap:8px}
   .seg button{flex:1}
@@ -154,10 +154,11 @@
           <input id="f-nombre" maxlength="40" placeholder="Ej: Ana Pérez" autocomplete="name">
         </div>
         <div class="field">
-          <label for="f-pin">PIN (4 números) · ¡no lo olvides!</label>
+          <label for="f-pin">PIN (4 números)</label>
           <input id="f-pin" inputmode="numeric" pattern="\d*" maxlength="4" placeholder="••••" autocomplete="off">
         </div>
       </div>
+      <p class="hint" style="margin:-4px 0 10px;font-size:.84rem">🔑 No olvides tu PIN: lo necesitas para ver a tu amigo secreto. Evita 1234 o 0000.</p>
       <button class="linkbtn" id="b-cargar" type="button">¿Ya te anotaste? Carga tu lista para editarla →</button>
     </div>
 
