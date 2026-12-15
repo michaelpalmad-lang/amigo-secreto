@@ -26,7 +26,8 @@
     radial-gradient(circle at 60% 25%,rgba(255,255,255,.12) 0 2px,transparent 3px);pointer-events:none}
   header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
   header p{margin:4px 0 0;opacity:.9;font-size:.95rem}
-  .count{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:99px;font-size:.85rem}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .count{display:inline-block;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:99px;font-size:.85rem}
   main{max-width:720px;margin:0 auto;padding:16px}
   section.view{display:none}
   section.view.on{display:block;animation:fade .2s ease}
@@ -106,7 +107,7 @@
 <header>
   <h1>🎁 Amigo Secreto 2026</h1>
   <p>Anota tus deseos y revisa qué quiere tu amigo secreto.</p>
-  <div class="count" id="count">Cargando participantes…</div>
+  <div class="badges"><span class="count" id="count">Cargando participantes…</span><span class="count">💰 Tope $12.000</span></div>
 </header>
 
 <main>
@@ -166,7 +167,7 @@
   <!-- ================= IDEAS ================= -->
   <section class="view" id="v-ideas">
     <h2>¿Sin ideas? Te ayudamos</h2>
-    <p class="hint">Filtra por tipo y precio. Toca “Lo quiero” y se agrega al primer espacio libre de tu lista.</p>
+    <p class="hint">Todo hasta $12.000. Filtra por tipo y precio. Toca “Lo quiero” y se agrega al primer espacio libre de tu lista.</p>
     <div class="chips" id="f-gen">
       <button class="chip on" data-v="">Todos</button>
       <button class="chip" data-v="h">Para hombre</button>
@@ -175,13 +176,13 @@
     </div>
     <div class="chips" id="f-precio">
       <button class="chip on" data-v="">Cualquier precio</button>
-      <button class="chip" data-v="1">Hasta $10.000</button>
-      <button class="chip" data-v="2">$10.000 – $20.000</button>
-      <button class="chip" data-v="3">$20.000 – $30.000</button>
+      <button class="chip" data-v="1">Hasta $5.000</button>
+      <button class="chip" data-v="2">$5.000 – $8.000</button>
+      <button class="chip" data-v="3">$8.000 – $12.000</button>
     </div>
     <div class="chips" id="f-cat"></div>
     <div class="ideas" id="ideas"></div>
-    <p class="hint" style="margin-top:14px;font-size:.8rem">Precios aproximados de referencia.</p>
+    <p class="hint" style="margin-top:14px;font-size:.8rem">Precios aproximados de supermercado o comercio local. Algunas marcas pueden pasarse del tope según la tienda o el formato.</p>
   </section>
 </main>
 
@@ -200,86 +201,79 @@ let modo = "persona";
 
 /* ---------- Catálogo de ideas: g = h/m/u, p = 1 (≤10 mil), 2 (10–20 mil), 3 (20–30 mil) ---------- */
 const IDEAS = [
+  // Tragos
+  ["🍇","Pisco 35° (Mistral, Alto del Carmen)","u","Tragos",3],
+  ["🍸","Vodka (Eristoff, Stolichnaya)","u","Tragos",3],
+  ["🥃","Ron (Havana Club 3 años, Bacardí)","u","Tragos",3],
+  ["🍾","Champaña o espumante (Valdivieso, Undurraga)","u","Tragos",2],
+  ["🍷","Vino reserva tinto o blanco","u","Tragos",2],
+  ["🍹","Aperol o Ramazzotti para spritz","m","Tragos",3],
+  ["☕","Licor de café o de crema","m","Tragos",2],
+  ["🍺","Pack de cervezas artesanales","h","Tragos",2],
+  ["🍻","Pack de cervezas importadas (4 latas)","h","Tragos",2],
+  ["🥂","Espumante + 2 copas","m","Tragos",3],
   // Tecnología
-  ["🎧","Audífonos inalámbricos","u","Tecnología",2],
-  ["🔋","Batería externa (power bank)","u","Tecnología",2],
-  ["🔊","Parlante bluetooth pequeño","u","Tecnología",3],
-  ["⌚","Smartband / pulsera de actividad","u","Tecnología",3],
-  ["🔌","Cargador rápido + cable","u","Tecnología",1],
-  ["🖱️","Mouse inalámbrico","u","Tecnología",1],
-  ["💡","Lámpara LED de escritorio","u","Tecnología",2],
-  ["📱","Soporte de celular para el auto","h","Tecnología",1],
-  ["🎮","Control para celular / gamepad","h","Tecnología",3],
+  ["🔌","Cargador rápido + cable","u","Tecnología",2],
+  ["🎧","Audífonos con cable o bluetooth básicos","u","Tecnología",3],
+  ["🖱️","Mouse inalámbrico","u","Tecnología",2],
+  ["📱","Soporte de celular para el auto","h","Tecnología",2],
+  ["🔋","Batería externa pequeña","u","Tecnología",3],
+  ["💡","Luz LED con sensor o tira LED","u","Tecnología",2],
+  ["🤳","Trípode o anillo de luz para celular","m","Tecnología",3],
+  ["💾","Pendrive 64 GB","u","Tecnología",2],
+  // Accesorios
+  ["🧦","Pack de calcetines entretenidos","u","Accesorios",1],
+  ["🧢","Jockey","h","Accesorios",2],
+  ["👛","Billetera","h","Accesorios",3],
+  ["🧣","Pañuelo o bufanda","m","Accesorios",2],
+  ["💍","Aros o pulsera de fantasía","m","Accesorios",1],
+  ["🎀","Set de pinches y colets","m","Accesorios",1],
+  ["🕶️","Lentes de sol","u","Accesorios",2],
+  ["🔑","Llavero entretenido o con destapador","h","Accesorios",1],
+  ["🩴","Pantuflas","u","Accesorios",3],
+  ["📿","Cosmetiquero o neceser","m","Accesorios",2],
   // Cuidado personal
-  ["🧴","Set de cremas corporales","m","Cuidado personal",2],
-  ["🌸","Perfume o colonia","m","Cuidado personal",3],
-  ["💅","Kit de manicure","m","Cuidado personal",1],
-  ["🪞","Set de brochas de maquillaje","m","Cuidado personal",2],
-  ["🧖‍♀️","Set de mascarillas faciales","m","Cuidado personal",1],
-  ["💆","Masajeador de cuello eléctrico","u","Cuidado personal",3],
-  ["🪒","Kit de cuidado de barba","h","Cuidado personal",2],
-  ["🧔","Recortadora / afeitadora","h","Cuidado personal",3],
-  ["🧼","Perfume o colonia masculina","h","Cuidado personal",3],
-  ["🛁","Bombas de baño y sales","m","Cuidado personal",1],
+  ["🧴","Crema corporal o set de crema + jabón","m","Cuidado personal",2],
+  ["🌸","Body splash o colonia","m","Cuidado personal",3],
+  ["💅","Set de esmaltes de uñas","m","Cuidado personal",1],
+  ["🧖‍♀️","Mascarillas faciales (pack)","m","Cuidado personal",1],
+  ["💄","Labial o brillo labial","m","Cuidado personal",2],
+  ["🪒","Kit de afeitado (máquina + espuma)","h","Cuidado personal",2],
+  ["🧔","Aceite o bálsamo para barba","h","Cuidado personal",3],
+  ["🧼","Desodorante + colonia masculina","h","Cuidado personal",3],
+  ["🛁","Sales o bombas de baño","m","Cuidado personal",1],
+  // Antojos
+  ["🍫","Caja de chocolates (Bon o Bon, Ferrero, Costa)","u","Antojos",2],
+  ["🍬","Bolsa de dulces surtidos","u","Antojos",1],
+  ["🍪","Alfajores o galletas artesanales","u","Antojos",1],
+  ["🧺","Canasta de snacks y bebida","u","Antojos",3],
+  ["🥜","Frutos secos surtidos","u","Antojos",2],
+  ["☕","Café de grano o molido premium","u","Antojos",2],
+  ["🫖","Caja de tés de sabores","m","Antojos",1],
+  ["🧀","Tabla de quesos y salame","h","Antojos",3],
   // Hogar y cocina
-  ["☕","Taza térmica para el café","u","Hogar y cocina",1],
-  ["🫖","Set de tés o café de grano","u","Hogar y cocina",1],
-  ["🕯️","Velas aromáticas","m","Hogar y cocina",1],
-  ["🪴","Planta en macetero decorativo","m","Hogar y cocina",1],
-  ["🍷","Set de copas o vino","u","Hogar y cocina",2],
-  ["🍳","Sartén antiadherente","u","Hogar y cocina",2],
-  ["🥩","Set de parrilla (pinzas, cuchillo)","h","Hogar y cocina",2],
-  ["🧺","Manta polar / frazada","u","Hogar y cocina",2],
-  ["🖼️","Marco de fotos digital o cuadro","u","Hogar y cocina",3],
-  ["🌿","Difusor de aromas","m","Hogar y cocina",2],
-  // Ropa y accesorios
-  ["🧣","Bufanda o pañuelo","m","Ropa y accesorios",1],
-  ["👜","Cartera o bolso pequeño","m","Ropa y accesorios",3],
-  ["💍","Aros o collar","m","Ropa y accesorios",2],
-  ["🧦","Pack de calcetines entretenidos","u","Ropa y accesorios",1],
-  ["👛","Billetera de cuero","h","Ropa y accesorios",2],
-  ["🧢","Jockey","h","Ropa y accesorios",1],
-  ["🕶️","Lentes de sol","u","Ropa y accesorios",2],
-  ["🎒","Mochila o bolso deportivo","u","Ropa y accesorios",3],
-  ["🩴","Pantuflas cómodas","u","Ropa y accesorios",1],
-  ["👕","Camiseta de su equipo de fútbol","h","Ropa y accesorios",3],
-  // Deporte y aire libre
-  ["🥤","Botella térmica","u","Deporte y aire libre",1],
-  ["🧘","Mat de yoga","m","Deporte y aire libre",2],
-  ["🏋️","Bandas elásticas de ejercicio","u","Deporte y aire libre",1],
-  ["🔦","Linterna recargable","h","Deporte y aire libre",1],
-  ["🔪","Cortaplumas multiuso","h","Deporte y aire libre",2],
-  ["⛺","Silla de camping plegable","u","Deporte y aire libre",2],
-  ["⚽","Pelota de fútbol","h","Deporte y aire libre",2],
+  ["☕","Tazón grande o taza con diseño","u","Hogar y cocina",1],
+  ["🥤","Vaso o botella térmica","u","Hogar y cocina",2],
+  ["🕯️","Vela aromática","m","Hogar y cocina",1],
+  ["🪴","Suculenta o planta pequeña","m","Hogar y cocina",1],
+  ["🌿","Difusor de aromas con varillas","m","Hogar y cocina",2],
+  ["🥩","Set de pinzas para parrilla","h","Hogar y cocina",2],
+  ["🍽️","Set de individuales o paños de cocina","m","Hogar y cocina",1],
+  ["🧊","Cubetera o vaso cervecero","h","Hogar y cocina",1],
   // Entretención
-  ["📚","Un libro de su gusto","u","Entretención",2],
-  ["🎲","Juego de mesa","u","Entretención",3],
-  ["🧩","Puzzle","u","Entretención",1],
-  ["🃏","Juego de cartas (UNO, naipe, etc.)","u","Entretención",1],
-  ["🎬","Gift card de cine","u","Entretención",2],
-  ["🎨","Libro para colorear + lápices","m","Entretención",1],
-  // Comida y antojos
-  ["🍫","Caja de chocolates","u","Antojos",1],
-  ["🧺","Canasta de snacks y dulces","u","Antojos",2],
-  ["🍺","Pack de cervezas artesanales","h","Antojos",2],
-  ["🥃","Botella de pisco o licor","h","Antojos",2],
-  ["🍪","Galletas o alfajores artesanales","u","Antojos",1],
-  // Oficina y útiles
-  ["📓","Agenda o libreta 2027","u","Oficina",1],
-  ["🖊️","Lápiz bonito / set de destacadores","u","Oficina",1],
-  ["🗂️","Organizador de escritorio","u","Oficina",1],
-  ["💼","Porta notebook / funda","u","Oficina",2],
+  ["🃏","UNO o naipe inglés","u","Entretención",1],
+  ["🎲","Juego de mesa pequeño (Jenga, dominó)","u","Entretención",3],
+  ["🧩","Puzzle","u","Entretención",2],
+  ["🎨","Libro para colorear + lápices","m","Entretención",2],
+  ["📓","Agenda o libreta 2027","u","Entretención",2],
   // Herramientas y auto
-  ["🛠️","Set de destornilladores de precisión","h","Herramientas y auto",1],
-  ["🧰","Caja de herramientas básica","h","Herramientas y auto",3],
-  ["🚗","Kit de limpieza para el auto","h","Herramientas y auto",2],
-  ["🌬️","Aromatizante premium para auto","u","Herramientas y auto",1],
-  // Experiencias
-  ["🎁","Gift card de tienda","u","Experiencias",2],
-  ["🍕","Gift card para comer","u","Experiencias",2],
-  ["💇","Gift card para spa o peluquería","m","Experiencias",3],
+  ["🛠️","Set de destornilladores pequeño","h","Herramientas y auto",2],
+  ["🔦","Linterna LED recargable","h","Herramientas y auto",2],
+  ["🌬️","Aromatizante para el auto","u","Herramientas y auto",1],
+  ["🚗","Paño de microfibra + limpiador para auto","h","Herramientas y auto",2],
+  ["🔪","Cortaplumas multiuso","h","Herramientas y auto",3],
 ];
-const PRECIO = {1:"Hasta $10 mil",2:"$10–20 mil",3:"$20–30 mil"};
+const PRECIO = {1:"Hasta $5.000",2:"$5.000 – $8.000",3:"$8.000 – $12.000"};
 const fil = {gen:"", precio:"", cat:""};
 
 /* ---------- utilidades ---------- */
