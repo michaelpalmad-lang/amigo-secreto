@@ -158,14 +158,6 @@
           <input id="f-pin" inputmode="numeric" pattern="\d*" maxlength="4" placeholder="••••" autocomplete="off">
         </div>
       </div>
-      <div class="field">
-        <label>¿Qué ideas de regalo quieres ver?</label>
-        <div class="seg">
-          <button type="button" class="chip" data-gen="h">Hombre</button>
-          <button type="button" class="chip" data-gen="m">Mujer</button>
-          <button type="button" class="chip" data-gen="">Todas</button>
-        </div>
-      </div>
       <button class="linkbtn" id="b-cargar" type="button">¿Ya te anotaste? Carga tu lista para editarla →</button>
     </div>
 
@@ -383,7 +375,6 @@ function go(v, desdeHistorial){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===v));
   if(v==="ver") cargarLista();
   if(v==="amigo" && !$("#a-nombre").value) $("#a-nombre").value = $("#f-nombre").value || localStorageGet("as_nombre") || "";
-  if(v==="ideas" && genero && !fil.gen){ setFiltro("gen", genero); }
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.go));
