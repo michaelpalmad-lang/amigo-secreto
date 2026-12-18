@@ -21,7 +21,12 @@ const clave = (nombre) =>
 const hashPin = (pin) => createHash("sha256").update(SALT + ":" + pin).digest("hex");
 const limpiar = (s, max) => String(s ?? "").trim().slice(0, max);
 const publico = (p) => ({ nombre: p.nombre, genero: p.genero || "", regalos: p.regalos, actualizado: p.actualizado });
-const esAdmin = (pin) => Boolean(process.env.ADMIN_PIN) && pin === process.env.ADMIN_PIN;
+const adminPin = () => {
+  let v = "";
+  try { v = (globalThis.Netlify && Netlify.env.get("ADMIN_PIN")) || ""; } catch {}
+  return String(v || process.env.ADMIN_PIN || "").trim();
+};
+const esAdmin = (pin) => Boolean(adminPin()) && String(pin).trim() === adminPin();
 
 // Mezcla y arma un solo círculo: cada uno le regala al siguiente. Nadie se saca a sí mismo.
 function armarSorteo(keys) {
@@ -72,7 +77,7 @@ export default async (req) => {
 
   /* ---------- Acciones del organizador ---------- */
   if (body.accion === "reset-pin") {
-    if (!process.env.ADMIN_PIN) return json({ error: "Falta configurar el PIN de organizador en Netlify." }, 500);
+    if (!adminPin()) return json({ error: "Falta configurar el PIN de organizador en Netlify." }, 500);
     if (!esAdmin(pin)) return json({ error: "PIN de organizador incorrecto." }, 403);
     const k = clave(limpiar(body.nombre, 40));
     const nuevo = limpiar(body.nuevoPin, 4);
@@ -85,7 +90,7 @@ export default async (req) => {
   }
 
   if (body.accion === "sorteo" || body.accion === "estado-sorteo") {
-    if (!process.env.ADMIN_PIN) return json({ error: "Falta configurar el PIN de organizador en Netlify." }, 500);
+    if (!adminPin()) return json({ error: "Falta configurar el PIN de organizador en Netlify." }, 500);
     if (!esAdmin(pin)) return json({ error: "PIN de organizador incorrecto." }, 403);
 
     const todos = await leerTodos();
